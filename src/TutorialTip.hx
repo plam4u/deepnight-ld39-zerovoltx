@@ -8,7 +8,7 @@ class TutorialTip extends dn.Process {
 	var skipKeyPressed : Void->Bool;
 	var locking : Bool;
 
-	public function new(?x:Float,?y:Float, txt:dn.data.GetText.LocaleString, ?skipPressed:Void->Bool) {
+	public function new(?x:Float,?y:Float, txt:LocaleString, ?skipPressed:Void->Bool) {
 		super(Main.ME);
 
 		CUR = this;
@@ -73,8 +73,8 @@ class TutorialTip extends dn.Process {
 			win.x = Game.ME.lvl.wid*Const.GRID - bg.width - 10;
 			win.y = 10;
 		}
-		tw.createS(win.x, win.x+200>win.x, 0.2);
-		tw.createS(pointer.alpha, 0>1, 0.2);
+		Boot.ME.tw.createS(win.x, win.x+200>win.x, 0.2);
+		Boot.ME.tw.createS(pointer.alpha, 0>1, 0.2);
 	}
 
 	public static function clear() {
@@ -92,8 +92,8 @@ class TutorialTip extends dn.Process {
 	function close() {
 		if( CUR==this ) CUR = null;
 		if( !cd.hasSetS("lock",Const.INFINITE) ) {
-			tw.createS(pointer.alpha, 0, TEaseIn, 0.3);
-			tw.createS(win.y, win.y+Game.ME.vp.cHei*Const.GRID, TEaseIn, 0.3).end( destroy );
+			Boot.ME.tw.createS(pointer.alpha, 0, TEaseIn, 0.3);
+			Boot.ME.tw.createS(win.y, win.y+Game.ME.vp.cHei*Const.GRID, TEaseIn, 0.3).end( destroy );
 			Game.ME.resume();
 			Tutorial.ME.completeCurrent();
 		}

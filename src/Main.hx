@@ -37,18 +37,18 @@ class Main extends dn.Process {
 	public function transition(cb:Void->dn.Process) {
 		var d = 0.8;
 		if( curProcess!=null && curProcess.root!=null ) {
-			tw.createS(curProcess.root.alpha, 0, d).end( function() {
+			Boot.ME.tw.createS(curProcess.root.alpha, 0, d).end( function() {
 				curProcess.destroy();
 				delayer.addS(function() {
 					curProcess = cb();
 					dn.Process.resizeAll();
-					tw.createS(curProcess.root.alpha, 0>1, d);
+					Boot.ME.tw.createS(curProcess.root.alpha, 0>1, d);
 				}, 0.3);
 			} );
 		}
 		else {
 			curProcess = cb();
-			tw.createS(curProcess.root.alpha, 0>1, d);
+			Boot.ME.tw.createS(curProcess.root.alpha, 0>1, d);
 		}
 	}
 

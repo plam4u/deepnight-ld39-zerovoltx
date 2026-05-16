@@ -209,7 +209,7 @@ class Fx extends dn.Process {
 		e.scaleX = game.vp.gameWidPx();
 		e.scaleY = game.vp.gameHeiPx();
 		e.blendMode = Add;
-		game.tw.createS(e.alpha, 0, t).end( function() {
+		Boot.ME.tw.createS(e.alpha, 0, t).end( function() {
 			e.remove();
 		});
 
