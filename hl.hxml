@@ -1,4 +1,5 @@
 base.hxml
 -lib hlsdl
+-lib hlopenal
 -hl bin/client.hl
 -D windowSize=1280x720
