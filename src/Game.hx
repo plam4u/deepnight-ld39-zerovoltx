@@ -125,7 +125,7 @@ class Game extends dn.Process {
 
 		createChildProcess(function(p) {
 			if( vp.elapsedDistCase>=4 ) {
-				Boot.ME.tw.createS(f.alpha, 0, 1.5).end( f.remove );
+				tw.createS(f.alpha, 0, 1.5).end( f.remove );
 				p.destroy();
 			}
 		});
@@ -177,7 +177,7 @@ class Game extends dn.Process {
 			scroller.add(tf, Const.DP_UI);
 			tf.text = ""+v;
 			tf.setPosition(e.centerX-tf.textWidth*0.5, e.centerY-tf.textHeight*0.5);
-			Boot.ME.tw.createMs(tf.alpha, 500|0, TEaseIn, 400).end( tf.remove );
+			tw.createMs(tf.alpha, 500|0, TEaseIn, 400).end( tf.remove );
 		}
 	}
 

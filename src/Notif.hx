@@ -1,7 +1,7 @@
 class Notif extends dn.Process {
 	var win : h2d.Object;
 
-	public function new(?short=false, txt:LocaleString) {
+	public function new(?short=false, txt:dn.data.GetText.LocaleString) {
 		super(Main.ME);
 
 		txt = cast dn.Lib.replaceTag(txt,"*","<font color='#FFBF00'>","</font>");
@@ -25,7 +25,7 @@ class Notif extends dn.Process {
 
 		win.x = Std.int( Game.ME.vp.gameWidPx()*0.5 - bg.width*0.5 );
 		win.y = Std.int( Game.ME.vp.gameHeiPx() - bg.height - 10 );
-		Boot.ME.tw.createS(win.x, win.x+200>win.x, 0.2);
+		tw.createS(win.x, win.x+200>win.x, 0.2);
 		cd.setS("alive", short?2:4.3);
 	}
 
@@ -33,7 +33,7 @@ class Notif extends dn.Process {
 		super.update();
 
 		if( !cd.has("alive") && !cd.hasSetS("closing",Const.INFINITE) ) {
-			Boot.ME.tw.createS(win.y, win.y+Game.ME.vp.cHei*Const.GRID, TEaseIn, 0.3).end( destroy );
+			tw.createS(win.y, win.y+Game.ME.vp.cHei*Const.GRID, TEaseIn, 0.3).end( destroy );
 		}
 	}
 }

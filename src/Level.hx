@@ -308,7 +308,7 @@ class Level extends dn.Process {
 			}
 			e.y = Game.ME.vp.topY;
 			clouds.push({e:e, spd:rnd(1,3)});
-			Boot.ME.tw.createS(e.x, e.x+rnd(0,35,true), TLinear, 10);
+			tw.createS(e.x, e.x+rnd(0,35,true), TLinear, 10);
 		}
 
 		var i = 0;

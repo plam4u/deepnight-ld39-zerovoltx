@@ -4,7 +4,7 @@ class Boot extends hxd.App {
 	public static var ME : Boot;
 	public var gameWrapper : h2d.Object;
 	public var mask : h2d.Mask;
-	public var tw : dn.Tweenie;
+	var tw : dn.Tweenie;
 	var delayer : dn.Delayer;
 	public var debugEnt = false;
 

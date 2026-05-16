@@ -156,7 +156,7 @@ class Entity {
 		return ( e!=null ? dist(e) : M.dist(centerX, centerY, (x+0.5)*Const.GRID, (y+0.5)*Const.GRID) ) / Const.GRID;
 	}
 	public inline function sightCheck(?e:Entity, ?x:Int, ?y:Int) {
-		return Bresenham.checkThinLine(cx,cy, e!=null?e.cx:x, e!=null?e.cy:y, function(x,y) return !lvl.hasColl(x,y) );
+		return dn.Bresenham.checkThinLine(cx,cy, e!=null?e.cx:x, e!=null?e.cy:y, function(x,y) return !lvl.hasColl(x,y) );
 	}
 
 	public function setPosCase(x,y) {
