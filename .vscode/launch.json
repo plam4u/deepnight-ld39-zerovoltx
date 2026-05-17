@@ -11,6 +11,17 @@
             "hxml": "hl.debug.hxml",
             "cwd": "${workspaceRoot}",
             "preLaunchTask": "HL debug"
-        }
+        },
+        {
+            "name": "HL run",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "hl",
+            "runtimeArgs": [
+                "bin/client.hl"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "HL debug"
+        },
     ]
 }
